@@ -2,10 +2,11 @@
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+import seaborn as sns
 from sklearn.preprocessing import MinMaxScaler
 from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import confusion_matrix, classification_report
 
 # Fixing a future change
 pd.set_option('future.no_silent_downcasting', True)
@@ -44,4 +45,11 @@ knn.fit(X_train, y_train)
 
 # Prediction
 y_pred = knn.predict(X_test)
-print(accuracy_score(y_true=y_test, y_pred=y_pred))
+
+# Classification report and Confusion matrix
+cm = confusion_matrix(y_test, y_pred) # confusion matrix
+cr = classification_report(y_test, y_pred) # classification report
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues')
+print(cr)
+plt.show()
+
