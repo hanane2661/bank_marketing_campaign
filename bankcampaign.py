@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 from sklearn.preprocessing import MinMaxScaler
 from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
 
 # Fixing a future change
 pd.set_option('future.no_silent_downcasting', True)
@@ -28,13 +29,19 @@ clean_df = pd.get_dummies(clean_df, columns=['job', 'marital', 'education', 'con
 clean_df = clean_df.replace({'yes': 1, 'no': 0})
 
 # Preparing Data (Transforming columns into numbers between 0.1 and 0.5)
-mms = MinMaxScaler()
-clean_df[['age', 'balance', 'day', 'campaign', 'pdays', 'previous']] = mms.fit_transform(clean_df[['age', 'balance', 'day', 'campaign', 'pdays', 'previous']])
+scaler = MinMaxScaler()
+clean_df[['age', 'balance', 'day', 'campaign', 'pdays', 'previous']] = scaler.fit_transform(clean_df[['age', 'balance', 'day', 'campaign', 'pdays', 'previous']])
 
 X = clean_df.drop(columns='deposit')
-y = clean_df['deposit']
+y = clean_df['deposit'].astype(int)
 
 # Spliting Data for training and testing
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
 # KNN Algorithm
+knn = KNeighborsClassifier(n_neighbors=5)
+knn.fit(X_train, y_train)
+
+# Prediction
+y_pred = knn.predict(X_test)
+print(accuracy_score(y_true=y_test, y_pred=y_pred))
