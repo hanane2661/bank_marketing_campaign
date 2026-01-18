@@ -7,21 +7,33 @@ df = pd.read_csv('./dataset/bank.csv')
 # How many yes and no we have in our data
 
 sns.countplot(x='deposit', data=df)
-plt.title('How many yes and no we have')
+plt.title('The Class Balance (Bar Chart of Yes/No)')
 plt.show()
 
 # what age are our customers
 
 sns.histplot(data=df['age'], kde=True, color='skyblue')
+plt.title('The Age Histogram')
 plt.show()
 
 # Which job type is most likely to give us money
 
 sns.countplot(data=df, x='job', hue='deposit')
 plt.xticks(rotation=45)
+plt.title('Job vs. Deposit (The Hue Chart)')
 plt.show()
 
-#
+# Age vs Deposit
 
 sns.boxplot(x='age', y='deposit', data=df)
+plt.title('Age vs. Deposit (The Boxplot)')
+plt.show()
+
+
+# Coorelation matrix
+
+numerics = df[['age', 'balance', 'day', 'duration', 'campaign', 'pdays', 'previous']]
+corr_matrix = numerics.corr()
+sns.heatmap(corr_matrix, annot=True, cmap='coolwarm')
+plt.title('The Correlation Heatmap')
 plt.show()
