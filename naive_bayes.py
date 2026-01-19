@@ -8,7 +8,7 @@ import seaborn as sns
 
 # LOAD DATA
 
-df = pd.read_csv("data/bank.csv")
+df = pd.read_csv("dataset/bank.csv")
 
 # Encode target variable
 df['deposit'] = df['deposit'].map({'yes': 1, 'no': 0})
