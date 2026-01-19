@@ -23,12 +23,13 @@ plt.xticks(rotation=45)
 plt.title('Job vs. Deposit (The Hue Chart)')
 plt.show()
 
-# Age vs Deposit
+# Influence of call duration on deposit
 
-sns.boxplot(x='age', y='deposit', data=df)
-plt.title('Age vs. Deposit (The Boxplot)')
+plt.figure(figsize=(10, 6))
+sns.histplot(data=df, x='duration', hue='deposit', kde=True, element="step")
+plt.title('Impact de la durée d\'appel sur la souscription')
+plt.xlabel('Durée de l\'appel (secondes)')
 plt.show()
-
 
 # Coorelation matrix
 
