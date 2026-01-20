@@ -3,6 +3,7 @@ import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import GaussianNB
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, ConfusionMatrixDisplay
+from sklearn.metrics import roc_curve, roc_auc_score
 import matplotlib.pyplot as plt
 import seaborn as sns
 
@@ -29,6 +30,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 #  MANUAL NAIVE BAYES
 
+
 class NaiveBayes:
     def fit(self, X, y):
         self.classes = np.unique(y)
@@ -46,7 +48,6 @@ class NaiveBayes:
             self.mean[c] = np.array(self.mean[c])
             self.var[c] = np.array(self.var[c])
 
-
     def gaussian_pdf(self, c, x):
         mean = self.mean[c]
         var = self.var[c]
@@ -55,7 +56,6 @@ class NaiveBayes:
         numerator = np.exp(-((x - mean)**2) / (2 * var))
         denominator = np.sqrt(2 * np.pi * var)
         return numerator / denominator
-
 
     def predict(self, X):
         preds = []
@@ -67,6 +67,7 @@ class NaiveBayes:
                 posteriors.append(prior + conditional)
             preds.append(self.classes[np.argmax(posteriors)])
         return np.array(preds)
+
 
 # Train manual NB
 nb_manual = NaiveBayes()
